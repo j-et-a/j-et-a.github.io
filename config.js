@@ -1,6 +1,6 @@
-// Colle ici l'URL et la clé publique (anon / publishable) de ton projet Supabase
-// Supabase > Project Settings > API
+// Config Supabase du site J & A
+// Supabase > Project Settings > API Keys : colle la clé "anon" (ou "publishable") entre les guillemets de key
 window.JA_CONFIG = {
-  url: "COLLE_ICI_L_URL_SUPABASE",
+  url: "https://qnirrtwmeidfomwlvblp.supabase.co",
   key: "COLLE_ICI_LA_CLE_ANON"
 };

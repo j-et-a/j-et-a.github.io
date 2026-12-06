@@ -224,7 +224,7 @@ function scoreBar(){
 
 function render(){
   let html;
-  if (!CFG.url || CFG.url.startsWith('COLLE')) html = viewSetup();
+  if (!CFG.url || CFG.url.startsWith('COLLE') || !CFG.key || CFG.key.startsWith('COLLE')) html = viewSetup();
   else if (!session) html = viewAuth();
   else if (!me) html = viewLoading();
   else if (view === 'menu') html = viewMenu();
@@ -558,7 +558,7 @@ async function afterLogin(){
 
 // ---------- Démarrage ----------
 async function init(){
-  if (!CFG.url || CFG.url.startsWith('COLLE')) { S = defaultState(); return render(); }
+  if (!CFG.url || CFG.url.startsWith('COLLE') || !CFG.key || CFG.key.startsWith('COLLE')) { S = defaultState(); return render(); }
   sb = supabase.createClient(CFG.url, CFG.key);
   S = defaultState();
   sb.channel('ja')
