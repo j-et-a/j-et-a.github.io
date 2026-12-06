@@ -12,13 +12,14 @@
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body[data-level="1"]{--bg1:#fff3f7;--bg2:#ffc9da;--card:rgba(255,255,255,.72);--text:#4a1f2e;--muted:#9b6276;--accent:#ff5c8a;--accent2:#ffa3bf;--line:rgba(255,92,138,.22);--btnText:#fff;--glow:rgba(255,92,138,.35)}
-body[data-level="2"]{--bg1:#22070f;--bg2:#5e1229;--card:rgba(255,255,255,.07);--text:#ffe9ef;--muted:#d99aab;--accent:#ff3d6e;--accent2:#a3123a;--line:rgba(255,255,255,.14);--btnText:#fff;--glow:rgba(255,61,110,.45)}
-body[data-level="3"]{--bg1:#040102;--bg2:#2e0007;--card:rgba(255,255,255,.05);--text:#fff1f1;--muted:#c47b7b;--accent:#e3001b;--accent2:#6d000d;--line:rgba(255,255,255,.1);--btnText:#fff;--glow:rgba(227,0,27,.55)}
+body[data-level="1"]{--bg1:#fff3f7;--bg2:#ffc9da;--card:rgba(255,255,255,.72);--text:#4a1f2e;--muted:#9b6276;--accent:#ff5c8a;--accent2:#ffa3bf;--line:rgba(255,92,138,.22);--glow:rgba(255,92,138,.35)}
+body[data-level="2"]{--bg1:#22070f;--bg2:#5e1229;--card:rgba(255,255,255,.07);--text:#ffe9ef;--muted:#d99aab;--accent:#ff3d6e;--accent2:#a3123a;--line:rgba(255,255,255,.14);--glow:rgba(255,61,110,.45)}
+body[data-level="3"]{--bg1:#040102;--bg2:#2e0007;--card:rgba(255,255,255,.05);--text:#fff1f1;--muted:#c47b7b;--accent:#e3001b;--accent2:#6d000d;--line:rgba(255,255,255,.1);--glow:rgba(227,0,27,.55)}
+body[data-level="4"]{--bg1:#05000a;--bg2:#3b0057;--card:rgba(255,255,255,.05);--text:#fbeaff;--muted:#b48ac9;--accent:#ff1f8f;--accent2:#7a00ff;--line:rgba(255,255,255,.12);--glow:rgba(255,31,143,.6)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg1);min-height:100vh;transition:color .6s,background-color .6s}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(130% 75% at 50% -10%,var(--bg2),var(--bg1) 70%);transition:opacity .6s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(130% 75% at 50% -10%,var(--bg2),var(--bg1) 70%)}
 #app{max-width:480px;margin:0 auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom))}
 h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;margin:0}
 h1{font-size:44px;letter-spacing:.5px;text-align:center}
@@ -29,11 +30,11 @@ p{line-height:1.5}
 .small{font-size:13px}
 .center{text-align:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.btn{appearance:none;border:0;border-radius:16px;padding:14px 18px;font:600 16px Inter,sans-serif;cursor:pointer;width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--btnText);box-shadow:0 8px 22px var(--glow);transition:transform .12s,filter .2s}
+.btn{appearance:none;border:0;border-radius:16px;padding:14px 18px;font:600 16px Inter,sans-serif;cursor:pointer;width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 22px var(--glow);transition:transform .12s}
 .btn:active{transform:scale(.97)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
 .btn.small{padding:9px 12px;font-size:14px;width:auto}
-.btn:disabled{opacity:.5}
+.btn.big{padding:22px;font-size:20px;border-radius:20px}
 .row{display:flex;gap:10px}
 .row>*{flex:1}
 .stack>*+*{margin-top:10px}
@@ -46,59 +47,31 @@ label{font-size:13px;color:var(--muted);display:block;margin:10px 0 6px}
 .top .brand{font-family:"Playfair Display",serif;font-size:22px;font-weight:700}
 .top .brand .amp{color:var(--accent);font-style:italic}
 .iconbtn{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:8px 11px;font-size:15px;cursor:pointer}
-.levels{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;margin:12px 0}
-.levels button{flex:1;border:0;background:transparent;color:var(--text);padding:10px 4px;border-radius:13px;font:600 13px Inter,sans-serif;cursor:pointer;transition:background .3s}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;margin:12px 0}
+.levels button{border:0;background:transparent;color:var(--text);padding:9px 2px;border-radius:13px;font:600 11.5px Inter,sans-serif;cursor:pointer;transition:background .3s}
 .levels button .e{display:block;font-size:22px;margin-bottom:2px}
 .levels button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 6px 18px var(--glow)}
 .modes{display:flex;gap:8px;margin:6px 0 4px}
 .modes button{flex:1;border:1px solid var(--line);background:transparent;color:var(--text);padding:10px;border-radius:14px;font:600 14px Inter,sans-serif;cursor:pointer}
 .modes button.on{background:var(--card);border-color:var(--accent)}
-.games{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.game{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px;cursor:pointer;text-align:left;color:var(--text);font-family:Inter,sans-serif;transition:transform .15s}
-.game:active{transform:scale(.97)}
-.game .e{font-size:30px}
-.game .t{font-weight:700;margin-top:8px;font-size:15px}
-.game .d{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
-.bigcard{min-height:220px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:26px 20px;position:relative;overflow:hidden;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.bigcard{min-height:230px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:30px 20px;position:relative;overflow:hidden;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
 .bigcard .tag{position:absolute;top:14px;left:0;right:0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
 .bigcard .q{font-family:"Playfair Display",serif;font-size:24px;line-height:1.3}
 @keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
-.turn{text-align:center;font-size:15px;margin:14px 0 6px}
+.turn{text-align:center;font-size:16px;margin:16px 0 10px}
 .turn b{color:var(--accent)}
 .choice{display:flex;gap:12px}
-.choice button{flex:1;padding:26px 10px;font-size:18px}
-.score{display:flex;justify-content:center;gap:18px;font-size:14px;color:var(--muted);margin:6px 0}
-.score b{color:var(--text)}
-.ans{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
-.ans:last-child{border-bottom:0}
-.ans .who{font-weight:700;min-width:80px;color:var(--accent)}
-.opt{display:block;width:100%;text-align:center;padding:20px 14px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--text);font:600 17px Inter,sans-serif;cursor:pointer;margin:10px 0}
-.opt.on{border-color:var(--accent);box-shadow:0 0 0 4px var(--glow)}
-.or{text-align:center;font-family:"Playfair Display",serif;font-style:italic;color:var(--muted)}
-.wish{padding:12px 0;border-bottom:1px solid var(--line)}
-.wish:last-child{border-bottom:0}
-.wish .t{margin-bottom:8px;font-weight:500}
-.seg{display:flex;gap:6px}
-.seg button{flex:1;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:11px;padding:8px 4px;font:600 13px Inter,sans-serif;cursor:pointer}
-.seg button.on.oui{background:#2fbf71;border-color:#2fbf71;color:#fff}
-.seg button.on.peutetre{background:#f0a500;border-color:#f0a500;color:#fff}
-.seg button.on.non{background:#777;border-color:#777;color:#fff}
-.tabs{display:flex;gap:6px;margin:10px 0}
-.tabs button{flex:1;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:12px;padding:9px 4px;font:600 13px Inter,sans-serif;cursor:pointer}
-.tabs button.on{background:var(--card);border-color:var(--accent)}
-.match{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin:8px 0;display:flex;gap:10px;align-items:center}
-.pill{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--accent);color:#fff;white-space:nowrap}
+.choice button{flex:1;padding:30px 10px;font-size:19px}
+.counter{text-align:center;font-size:13px;color:var(--muted);margin-top:4px}
 .item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .item>div{flex:1}
 .err{color:#ff6b6b;font-size:14px;margin-top:8px}
 .ok{color:#2fbf71;font-size:14px;margin-top:8px}
-.wait{font-size:40px;animation:beat 1.2s infinite;text-align:center}
-@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
 .hearts span{position:absolute;bottom:-40px;font-size:26px;animation:up 2.4s ease-in forwards}
 @keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 .foot{text-align:center;margin-top:22px}
-a{color:var(--accent)}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
 </style>
 </head>
 <body data-level="1">
@@ -106,42 +79,42 @@ a{color:var(--accent)}
 <script>
 const CFG = window.JA_CONFIG || {};
 const app = document.getElementById('app');
-const LEVELS = {1:{e:'🌸',n:'Romantique',theme:'#ffc9da'},2:{e:'🔥',n:'Coquin',theme:'#5e1229'},3:{e:'🌶️',n:'Très coquin',theme:'#2e0007'}};
-const GAMES = {
-  aov:{e:'🎲',t:'Action ou vérité',d:'Le classique, version à deux'},
-  connais:{e:'💭',t:'Tu me connais ?',d:'Une question sur l\'un, l\'autre devine'},
-  prefere:{e:'⚖️',t:'Tu préfères…',d:'Votez en secret, on voit si ça matche'},
-  envies:{e:'💞',t:'Jeu des envies',d:'Seules vos envies communes ressortent'}
+const LEVELS = {
+  1:{e:'🌸', n:'Romantique', theme:'#ffc9da'},
+  2:{e:'🔥', n:'Coquin', theme:'#5e1229'},
+  3:{e:'🌶️', n:'Très coquin', theme:'#2e0007'},
+  4:{e:'😈', n:'Hardcore', theme:'#3b0057'}
 };
-const GAME_LABEL = {verite:'Vérité',action:'Action',connais:'Tu me connais ?',prefere:'Tu préfères…',envie:'Envie'};
+const KIND = {verite:'Vérité', action:'Action'};
+const EFFECTS = {1:['💗','💕','🌸','💖'], 2:['❤️','💋','🔥','💕'], 3:['❤️','🔥','🌶️','💋'], 4:['😈','🔥','💋','⛓️']};
 
 let sb = null, session = null, me = null, players = [], content = [];
 let mode = localStorage.getItem('ja_mode') || 'local';
 let view = 'home';
-let S = null;              // état de la partie
-let R = {round:null, answered:[], answers:{}}; // réponses du tour (mode distance)
-let draft = '';            // texte en cours de saisie
+let S = null;
 let lastHTML = '';
-let envLevel = 1, envMine = {}, envMatches = null, envTab = 'remplir';
-let adminGame = 'verite', adminLevel = 1, adminMsg = '';
+let adminKind = 'verite', adminLevel = 1, adminMsg = '';
 let authMode = 'login', authMsg = '', authErr = '';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 const name = i => players[i] ? players[i].name : (i === 0 ? 'Joueur 1' : 'Joueur 2');
-const myIndex = () => players.findIndex(p => me && p.id === me.id);
 const fill = (t, x, y) => esc(t).replaceAll('{X}', '<b>' + esc(name(x)) + '</b>').replaceAll('{Y}', '<b>' + esc(name(y)) + '</b>');
+const configMissing = () => !CFG.url || CFG.url.startsWith('COLLE') || !CFG.key || CFG.key.startsWith('COLLE');
 
-function defaultState(){ return {game:null, level:1, turn:0, target:0, phase:null, item:null, choice:null, round:null, ans:{}, pass:false, used:{}, scores:{connais:[0,0], prefere:{m:0,t:0}}}; }
-function normalize(d){ const s = Object.assign(defaultState(), d || {}); s.scores = Object.assign(defaultState().scores, s.scores || {}); return s; }
-
+function defaultState(){ return {game:null, level:1, turn:0, phase:null, item:null, choice:null, used:{}, count:0}; }
+function normalize(d){
+  const s = Object.assign(defaultState(), d || {});
+  if (!LEVELS[s.level]) s.level = 1;
+  if (s.game && s.game !== 'aov') { s.game = null; s.phase = null; s.item = null; }
+  return s;
+}
 function setTheme(){
   const l = S ? S.level : 1;
   document.body.dataset.level = l;
   document.querySelector('meta[name=theme-color]').setAttribute('content', LEVELS[l].theme);
 }
 
-// ---------- Persistance de l'état ----------
+// ---------- État ----------
 async function loadState(){
   if (mode === 'distance') {
     const { data } = await sb.from('state').select('data').eq('id', 1).maybeSingle();
@@ -152,7 +125,6 @@ async function loadState(){
 }
 async function commit(patch){
   S = normalize(Object.assign({}, S, patch));
-  draft = '';
   render();
   if (mode === 'distance') {
     const { error } = await sb.from('state').update({ data: S, updated_at: new Date().toISOString() }).eq('id', 1);
@@ -164,30 +136,33 @@ async function commit(patch){
 
 // ---------- Contenu ----------
 async function loadContent(){
-  const { data } = await sb.from('content').select('*').order('id');
+  const { data } = await sb.from('content').select('*').in('game', ['verite','action']).order('id');
   content = data || [];
 }
-function pick(game, level){
-  const pool = content.filter(c => c.game === game && c.level === level);
+function pick(kind, level){
+  const pool = content.filter(c => c.game === kind && c.level === level);
   if (!pool.length) return null;
-  const used = (S.used && S.used[game]) || [];
-  let fresh = pool.filter(c => !used.includes(c.id));
+  const key = kind + level;
+  const used = (S.used && S.used[key]) || [];
+  let fresh = pool.filter(c => !used.includes(c.id) && (!S.item || c.id !== S.item.id));
+  if (!fresh.length) fresh = pool.filter(c => !S.item || c.id !== S.item.id);
   if (!fresh.length) fresh = pool;
   return fresh[Math.floor(Math.random() * fresh.length)];
 }
-function usedWith(game, id){
+function usedWith(kind, level, id){
   const u = Object.assign({}, S.used || {});
-  const pool = content.filter(c => c.game === game && c.level === S.level).length;
-  let list = (u[game] || []).concat(id);
-  if (list.length >= pool) list = [id];
-  u[game] = list.slice(-80);
+  const key = kind + level;
+  const total = content.filter(c => c.game === kind && c.level === level).length;
+  let list = (u[key] || []).concat(id);
+  if (list.length >= total) list = [id];
+  u[key] = list.slice(-120);
   return u;
 }
 
 // ---------- Effets ----------
-function hearts(n = 14){
+function hearts(n = 12){
   const box = document.createElement('div'); box.className = 'hearts';
-  const set = S && S.level === 3 ? ['❤️','🔥','🌶️','💋'] : S && S.level === 2 ? ['❤️','💋','🔥','💕'] : ['💗','💕','🌸','💖'];
+  const set = EFFECTS[S ? S.level : 1];
   for (let i = 0; i < n; i++){
     const s = document.createElement('span');
     s.textContent = set[i % set.length];
@@ -208,40 +183,32 @@ function toast(msg){
 // ---------- Rendu ----------
 function header(back){
   return `<div class="top">
-    ${back ? `<button class="iconbtn" onclick="goHome()">← Menu</button>` : `<span></span>`}
+    ${back ? `<button class="iconbtn" onclick="goHome()">← Menu</button>` : `<span style="width:40px"></span>`}
     <span class="brand">J <span class="amp">&amp;</span> A</span>
     <button class="iconbtn" onclick="openMenu()">☰</button>
   </div>`;
 }
 function levelsBar(){
-  return `<div class="levels">${[1,2,3].map(l => `<button class="${S.level===l?'on':''}" onclick="setLevel(${l})"><span class="e">${LEVELS[l].e}</span>${LEVELS[l].n}</button>`).join('')}</div>`;
-}
-function scoreBar(){
-  if (S.game === 'connais') return `<div class="score"><span>${esc(name(0))} <b>${S.scores.connais[0]}</b></span><span>·</span><span>${esc(name(1))} <b>${S.scores.connais[1]}</b></span></div>`;
-  if (S.game === 'prefere') return `<div class="score"><span>Matchs <b>${S.scores.prefere.m}</b> / ${S.scores.prefere.t}</span></div>`;
-  return '';
+  return `<div class="levels">${[1,2,3,4].map(l => `<button class="${S.level===l?'on':''}" onclick="setLevel(${l})"><span class="e">${LEVELS[l].e}</span>${LEVELS[l].n}</button>`).join('')}</div>`;
 }
 
 function render(){
   let html;
-  if (!CFG.url || CFG.url.startsWith('COLLE') || !CFG.key || CFG.key.startsWith('COLLE')) html = viewSetup();
+  if (configMissing()) html = viewSetup();
   else if (!session) html = viewAuth();
   else if (!me) html = viewLoading();
   else if (view === 'menu') html = viewMenu();
   else if (view === 'admin') html = viewAdmin();
-  else if (view === 'envies') html = viewEnvies();
-  else if (S && S.game) html = viewGame();
+  else if (S && S.game === 'aov') html = viewGame();
   else html = viewHome();
   setTheme();
   if (html === lastHTML) return;
-  const ta = document.activeElement && document.activeElement.id === 'answer';
   app.innerHTML = html; lastHTML = html;
-  if (ta) { const el = document.getElementById('answer'); if (el){ el.focus(); el.selectionStart = el.selectionEnd = el.value.length; } }
 }
 
 function viewSetup(){
   return `<h1 style="margin-top:40px">J <span class="amp">&amp;</span> A</h1>
-  <div class="card"><h3>Configuration manquante</h3><p class="muted">Ouvre le fichier <b>config.js</b> du dépôt GitHub et colle l'URL et la clé publique (anon) de ton projet Supabase.</p></div>`;
+  <div class="card"><h3>Configuration manquante</h3><p class="muted">Ouvre le fichier <b>config.js</b> du dépôt GitHub et colle l'URL et la clé publique de ton projet Supabase.</p></div>`;
 }
 function viewLoading(){ return `<h1 style="margin-top:80px">J <span class="amp">&amp;</span> A</h1><p class="center muted">Chargement…</p>`; }
 
@@ -263,270 +230,96 @@ function viewAuth(){
 
 function viewHome(){
   const partner = players.length < 2 ? `<div class="card small muted center">💌 En attente du 2e compte : ta moitié doit créer le sien sur ce site.</div>` : '';
+  const n = l => content.filter(c => c.level === l).length;
   return `${header(false)}
   <p class="center muted" style="margin:4px 0 0">Salut <b>${esc(me.name)}</b> ${LEVELS[S.level].e}</p>
   ${levelsBar()}
+  <p class="hint" style="margin-top:0">${n(S.level)} cartes à ce niveau</p>
   <div class="modes">
     <button class="${mode==='local'?'on':''}" onclick="setMode('local')">📱 Côte à côte</button>
     <button class="${mode==='distance'?'on':''}" onclick="setMode('distance')">📡 À distance</button>
   </div>
-  <p class="small muted center" style="margin:6px 0 0">${mode==='local' ? 'Un seul téléphone, vous vous le passez.' : 'Chacun sur son tel, tout est synchronisé.'}</p>
+  <p class="small muted center" style="margin:6px 0 0">${mode==='local' ? 'Un seul téléphone, vous vous le passez.' : 'Chacun sur son tel, la même carte s\'affiche chez les deux.'}</p>
   ${partner}
-  <div class="games">${Object.entries(GAMES).map(([k,g]) => `<button class="game" onclick="startGame('${k}')"><div class="e">${g.e}</div><div class="t">${g.t}</div><div class="d">${g.d}</div></button>`).join('')}</div>`;
+  <div style="margin-top:22px"><button class="btn big" onclick="startGame()">🎲 Action ou vérité</button></div>
+  <p class="hint">Rien n'est obligatoire : le bouton 🙅 Joker change de carte à tout moment.</p>`;
 }
 
 function viewMenu(){
   return `${header(true)}
   <div class="card stack">
-    <button class="btn ghost" onclick="view='admin';render()">✍️ Gérer les questions</button>
-    <button class="btn ghost" onclick="resetScores()">🔄 Remettre les scores à zéro</button>
+    <button class="btn ghost" onclick="view='admin';render()">✍️ Gérer les cartes</button>
     <button class="btn ghost" onclick="logout()">🚪 Se déconnecter</button>
   </div>
   <p class="center small muted">Connecté·e en tant que ${esc(me.name)}</p>`;
 }
 
-// ---------- Jeux ----------
+// ---------- Jeu ----------
 function viewGame(){
-  const g = GAMES[S.game];
-  let body = '';
-  if (S.game === 'aov') body = gameAoV();
-  else if (S.game === 'connais') body = gameRound('connais');
-  else if (S.game === 'prefere') body = gameRound('prefere');
-  return `${header(true)}${levelsBar()}<h2 class="center">${g.e} ${g.t}</h2>${scoreBar()}${body}
+  const x = S.turn, y = 1 - S.turn;
+  let body;
+  if (S.phase === 'card' && S.item) {
+    body = `<div class="card bigcard"><div class="tag">${KIND[S.choice]} · ${LEVELS[S.level].e} ${LEVELS[S.level].n}</div><div class="q">${fill(S.item.text, x, y)}</div></div>
+    <p class="turn">C'est à <b>${esc(name(x))}</b></p>
+    <div class="row"><button class="btn ghost" onclick="aovPick('${S.choice}')">🙅 Joker</button><button class="btn" onclick="aovNext()">Fait ✓</button></div>`;
+  } else {
+    body = `<p class="turn">À <b>${esc(name(x))}</b> de choisir…</p>
+    <div class="choice"><button class="btn" onclick="aovPick('action')">🔥 Action</button><button class="btn" onclick="aovPick('verite')">💬 Vérité</button></div>
+    <div style="margin-top:10px"><button class="btn ghost" onclick="aovPick(Math.random()<.5?'action':'verite')">🎲 Au hasard</button></div>`;
+  }
+  return `${header(true)}${levelsBar()}<h2 class="center">🎲 Action ou vérité</h2>
+  <div class="counter">Tour ${S.count + 1}</div>${body}
   <div class="foot"><button class="btn ghost small" onclick="quitGame()">Terminer la partie</button></div>`;
 }
 
-function gameAoV(){
-  const x = S.turn, y = 1 - S.turn;
-  if (S.phase === 'card' && S.item) {
-    return `<div class="card bigcard"><div class="tag">${S.choice === 'action' ? 'Action' : 'Vérité'} · ${LEVELS[S.level].e}</div><div class="q">${fill(S.item.text, x, y)}</div></div>
-    <p class="turn">C'est à <b>${esc(name(x))}</b></p>
-    <div class="row"><button class="btn ghost" onclick="aovPick('${S.choice}')">↻ Autre carte</button><button class="btn" onclick="aovNext()">Fait ✓</button></div>`;
-  }
-  return `<p class="turn">À <b>${esc(name(x))}</b> de choisir…</p>
-  <div class="choice"><button class="btn" onclick="aovPick('action')">🔥 Action</button><button class="btn" onclick="aovPick('verite')">💬 Vérité</button></div>
-  <div style="margin-top:10px"><button class="btn ghost" onclick="aovPick(Math.random()<.5?'action':'verite')">🎲 Au hasard</button></div>`;
-}
-
-function roundAnswers(){
-  // renvoie {0:..,1:..} si les deux ont répondu, sinon null
-  if (mode === 'local') return (S.ans && S.ans[0] !== undefined && S.ans[1] !== undefined) ? S.ans : null;
-  if (R.round !== S.round) return null;
-  const idx = {};
-  for (const [u, a] of Object.entries(R.answers)) { const i = players.findIndex(p => p.id === u); if (i >= 0) idx[i] = a; }
-  return (idx[0] !== undefined && idx[1] !== undefined) ? idx : null;
-}
-
-function questionBlock(kind, answering){
-  const x = S.target, y = 1 - S.target;
-  if (kind === 'connais') {
-    const isTarget = answering === x;
-    return `<div class="card bigcard"><div class="tag">Question sur ${esc(name(x))}</div><div class="q">${fill(S.item.text, x, y)}</div></div>
-    <div class="card"><label>${isTarget ? `${esc(name(answering))}, réponds sincèrement 🤫` : `${esc(name(answering))}, devine ce que ${esc(name(x))} va répondre 🔮`}</label>
-    <textarea id="answer" oninput="draft=this.value" placeholder="Ta réponse…">${esc(draft)}</textarea>
-    <div style="margin-top:10px"><button class="btn" onclick="sendAnswer(document.getElementById('answer').value)">Valider en secret</button></div></div>`;
-  }
-  const it = S.item;
-  return `${it.text ? `<p class="center serif" style="font-size:20px">${fill(it.text, x, y)}</p>` : ''}
-  <p class="center small muted">${esc(name(answering))}, ton choix reste secret jusqu'à la révélation</p>
-  <button class="opt" onclick="sendAnswer('a')">${esc(it.option_a)}</button>
-  <div class="or">ou</div>
-  <button class="opt" onclick="sendAnswer('b')">${esc(it.option_b)}</button>`;
-}
-
-function gameRound(kind){
-  if (!S.item) return `<div class="card center muted">Aucune question pour ce niveau. Ajoute-en dans ☰ → Gérer les questions.</div><button class="btn" onclick="nextRound()">Réessayer</button>`;
-  const A = roundAnswers();
-  const x = S.target, y = 1 - S.target;
-  if (A) {
-    if (kind === 'connais') {
-      return `<div class="card bigcard"><div class="tag">Révélation</div><div class="q">${fill(S.item.text, x, y)}</div></div>
-      <div class="card"><div class="ans"><span class="who">${esc(name(x))}</span><span>${esc(A[x])}</span></div>
-      <div class="ans"><span class="who">${esc(name(y))}</span><span>${esc(A[y])}</span></div></div>
-      <p class="turn">${esc(name(x))}, est-ce que ${esc(name(y))} a bon ?</p>
-      <div class="row"><button class="btn ghost" onclick="judge(false)">❌ Raté</button><button class="btn" onclick="judge(true)">✅ Bien deviné</button></div>`;
-    }
-    const it = S.item, same = A[0] === A[1];
-    const lbl = v => esc(v === 'a' ? it.option_a : it.option_b);
-    return `<div class="card bigcard"><div class="tag">${same ? 'Match 💘' : 'Pas d\'accord 😏'}</div>
-      <div class="q">${same ? 'Vous avez choisi pareil !' : 'Vos avis divergent…'}</div></div>
-      <div class="card"><div class="ans"><span class="who">${esc(name(0))}</span><span>${lbl(A[0])}</span></div>
-      <div class="ans"><span class="who">${esc(name(1))}</span><span>${lbl(A[1])}</span></div></div>
-      <button class="btn" onclick="nextPrefere(${same})">Question suivante →</button>`;
-  }
-  const order = [S.target, 1 - S.target];
-  if (mode === 'local') {
-    if (S.pass) return `<div class="card center" style="padding:40px 20px"><div class="wait">📱</div><h2 style="margin-top:12px">Passe le téléphone</h2><p class="muted">à <b>${esc(name(order[1]))}</b>, sans regarder 😉</p><button class="btn" onclick="commit({pass:false})">C'est moi, ${esc(name(order[1]))} !</button></div>`;
-    const answering = (S.ans[order[0]] === undefined) ? order[0] : order[1];
-    return questionBlock(kind, answering);
-  }
-  const mi = myIndex();
-  const iAnswered = R.round === S.round && R.answered.includes(me.id);
-  if (iAnswered) return `<div class="card center" style="padding:36px 20px"><div class="wait">${S.level===1?'💗':S.level===2?'💋':'🔥'}</div><p>Réponse envoyée.</p><p class="muted">On attend <b>${esc(name(1 - mi))}</b>…</p></div>`;
-  return questionBlock(kind, mi);
-}
-
-// ---------- Actions ----------
-window.setLevel = l => { if (S.level === l) return; if (S.game) { commit({level:l}); nextAfterLevel(); } else commit({level:l}); };
-function nextAfterLevel(){ if (S.game === 'connais' || S.game === 'prefere') nextRound(); if (S.game === 'aov') commit({phase:'choose', item:null}); }
-window.setMode = async m => { mode = m; localStorage.setItem('ja_mode', m); await loadState(); R = {round:null, answered:[], answers:{}}; render(); pollRound(); };
+window.setLevel = l => {
+  if (S.level === l) return;
+  if (S.game === 'aov' && S.phase === 'card') commit({level:l, phase:'choose', item:null});
+  else commit({level:l});
+};
+window.setMode = async m => { mode = m; localStorage.setItem('ja_mode', m); await loadState(); render(); };
 window.goHome = () => { view = 'home'; render(); };
 window.openMenu = () => { view = view === 'menu' ? 'home' : 'menu'; render(); };
-window.quitGame = () => { view = 'home'; commit({game:null, phase:null, item:null}); };
-window.resetScores = () => { commit({scores: defaultState().scores}); toast('Scores remis à zéro'); view = 'home'; render(); };
-
-window.startGame = k => {
-  if (k === 'envies') { view = 'envies'; envLevel = S.level; envTab = 'remplir'; envMatches = null; loadWishes(); render(); return; }
-  view = 'home';
-  if (k === 'aov') return commit({game:'aov', phase:'choose', item:null});
-  S.game = k; nextRound(k);
-};
-
+window.quitGame = () => { view = 'home'; commit({game:null, phase:null, item:null, count:0}); };
+window.startGame = () => { view = 'home'; commit({game:'aov', phase:'choose', item:null, count:0}); };
 window.aovPick = kind => {
   const it = pick(kind, S.level);
-  if (!it) return toast('Aucune carte ' + GAME_LABEL[kind] + ' à ce niveau');
-  commit({phase:'card', choice:kind, item:it, used: usedWith(kind, it.id)});
+  if (!it) return toast('Aucune carte ' + KIND[kind] + ' à ce niveau');
+  commit({phase:'card', choice:kind, item:it, used: usedWith(kind, S.level, it.id)});
 };
-window.aovNext = () => { hearts(8); commit({phase:'choose', item:null, turn: 1 - S.turn}); };
+window.aovNext = () => { hearts(); commit({phase:'choose', item:null, turn: 1 - S.turn, count: S.count + 1}); };
 
-window.nextRound = (k) => {
-  const game = k || S.game;
-  const src = game === 'connais' ? 'connais' : 'prefere';
-  const it = pick(src, S.level);
-  const target = S.round ? 1 - S.target : S.target;
-  commit({game, phase:'answer', item: it, round: uid(), target, ans:{}, pass:false, used: it ? usedWith(src, it.id) : S.used});
-  R = {round:null, answered:[], answers:{}};
-};
-
-window.sendAnswer = async v => {
-  v = String(v || '').trim();
-  if (!v) return toast('Écris une réponse 😉');
-  if (mode === 'local') {
-    const order = [S.target, 1 - S.target];
-    const who = S.ans[order[0]] === undefined ? order[0] : order[1];
-    const ans = Object.assign({}, S.ans, {[who]: v});
-    const done = ans[0] !== undefined && ans[1] !== undefined;
-    await commit({ans, pass: !done});
-    if (done) hearts();
-    return;
-  }
-  const { error } = await sb.from('answers').upsert({round_id: S.round, user_id: me.id, answer: v});
-  if (error) return toast('Erreur : ' + error.message);
-  draft = '';
-  R.round = S.round; if (!R.answered.includes(me.id)) R.answered.push(me.id);
-  render(); pollRound();
-};
-
-window.judge = ok => {
-  const sc = JSON.parse(JSON.stringify(S.scores));
-  if (ok) { sc.connais[1 - S.target]++; hearts(); }
-  S.scores = sc; nextRound();
-};
-window.nextPrefere = same => {
-  const sc = JSON.parse(JSON.stringify(S.scores));
-  sc.prefere.t++; if (same) sc.prefere.m++;
-  S.scores = sc; nextRound();
-};
-
-let polling = false, lastRevealed = null;
-async function pollRound(){
-  if (mode !== 'distance' || !S || !S.round || !(S.game === 'connais' || S.game === 'prefere') || polling) return;
-  polling = true;
-  try {
-    const rid = S.round;
-    const { data: ids } = await sb.rpc('round_status', {rid});
-    const answered = (ids || []).map(r => typeof r === 'string' ? r : (r.round_status || r.user_id || Object.values(r)[0]));
-    let answers = {};
-    if (answered.length >= 2) {
-      const { data } = await sb.from('answers').select('user_id,answer').eq('round_id', rid);
-      (data || []).forEach(r => answers[r.user_id] = r.answer);
-    } else if (answered.includes(me.id)) {
-      const { data } = await sb.from('answers').select('user_id,answer').eq('round_id', rid).eq('user_id', me.id);
-      (data || []).forEach(r => answers[r.user_id] = r.answer);
-    }
-    if (rid === S.round) {
-      R = {round: rid, answered, answers};
-      if (answered.length >= 2 && lastRevealed !== rid) { lastRevealed = rid; hearts(); }
-      render();
-    }
-  } finally { polling = false; }
-}
-
-// ---------- Jeu des envies ----------
-async function loadWishes(){
-  const { data } = await sb.from('wishes').select('item_id,choice').eq('user_id', me.id);
-  envMine = {}; (data || []).forEach(w => envMine[w.item_id] = w.choice);
-  render();
-}
-window.setWish = async (id, c) => {
-  envMine[id] = c; render();
-  const { error } = await sb.from('wishes').upsert({user_id: me.id, item_id: id, choice: c});
-  if (error) toast('Erreur : ' + error.message);
-};
-window.loadMatches = async () => {
-  envTab = 'matchs'; envMatches = null; render();
-  const { data, error } = await sb.rpc('wish_matches');
-  if (error) return toast('Erreur : ' + error.message);
-  envMatches = data || []; if (envMatches.length) hearts(); render();
-};
-function viewEnvies(){
-  const tabs = `<div class="modes"><button class="${envTab==='remplir'?'on':''}" onclick="envTab='remplir';render()">✍️ Mes envies</button><button class="${envTab==='matchs'?'on':''}" onclick="loadMatches()">💞 Nos matchs</button></div>`;
-  if (envTab === 'matchs') {
-    let list;
-    if (envMatches === null) list = `<p class="center muted">Chargement…</p>`;
-    else if (!envMatches.length) list = `<div class="card center muted">Pas encore de match. Remplissez chacun vos envies sur votre propre compte.</div>`;
-    else list = envMatches.map(m => `<div class="match"><span>${LEVELS[m.level].e}</span><div style="flex:1">${esc(m.text)}</div><span class="pill">${m.strength === 'oui' ? 'Oui ×2' : 'À tenter'}</span></div>`).join('');
-    return `${header(true)}<h2 class="center">💞 Jeu des envies</h2>${tabs}<p class="small muted center">Seules les envies que vous avez <b>tous les deux</b> cochées « oui » ou « peut-être » apparaissent. Le reste reste secret.</p>${list}`;
-  }
-  const items = content.filter(c => c.game === 'envie' && c.level === envLevel);
-  const done = content.filter(c => c.game === 'envie' && envMine[c.id]).length;
-  const total = content.filter(c => c.game === 'envie').length;
-  return `${header(true)}<h2 class="center">💞 Jeu des envies</h2>${tabs}
-  <p class="small muted center">${esc(me.name)}, réponds en secret sur <b>ton</b> téléphone · ${done}/${total}</p>
-  <div class="tabs">${[1,2,3].map(l => `<button class="${envLevel===l?'on':''}" onclick="envLevel=${l};render()">${LEVELS[l].e} ${LEVELS[l].n}</button>`).join('')}</div>
-  <div class="card">${items.length ? items.map(it => `<div class="wish"><div class="t">${esc(it.text)}</div><div class="seg">
-    ${['oui','peutetre','non'].map(c => `<button class="${c} ${envMine[it.id]===c?'on':''}" onclick="setWish(${it.id},'${c}')">${c==='oui'?'😍 Oui':c==='peutetre'?'🤔 Peut-être':'🙅 Non'}</button>`).join('')}
-  </div></div>`).join('') : '<p class="muted center">Rien à ce niveau.</p>'}</div>`;
-}
-
-// ---------- Admin ----------
+// ---------- Gestion des cartes ----------
 function viewAdmin(){
-  const list = content.filter(c => c.game === adminGame && c.level === adminLevel);
-  const pref = adminGame === 'prefere';
-  return `${header(true)}<h2 class="center">✍️ Questions</h2>
+  const list = content.filter(c => c.game === adminKind && c.level === adminLevel);
+  return `${header(true)}<h2 class="center">✍️ Cartes</h2>
   <div class="card">
-    <div class="row"><div><label>Jeu</label><select onchange="adminGame=this.value;adminMsg='';render()">${Object.entries(GAME_LABEL).map(([k,v]) => `<option value="${k}" ${adminGame===k?'selected':''}>${v}</option>`).join('')}</select></div>
-    <div><label>Niveau</label><select onchange="adminLevel=+this.value;adminMsg='';render()">${[1,2,3].map(l => `<option value="${l}" ${adminLevel===l?'selected':''}>${LEVELS[l].e} ${LEVELS[l].n}</option>`).join('')}</select></div></div>
-    ${pref ? `<label>Intro (facultatif)</label><input id="ad_text" placeholder="Ex : Pour notre prochain week-end…">
-      <label>Choix A</label><input id="ad_a"><label>Choix B</label><input id="ad_b">`
-      : `<label>Texte</label><textarea id="ad_text" placeholder="${adminGame==='envie' ? 'Ex : Un dîner surprise' : 'Utilise {X} pour la personne concernée et {Y} pour l\'autre'}"></textarea>`}
+    <div class="row"><div><label>Type</label><select onchange="adminKind=this.value;adminMsg='';render()">${Object.entries(KIND).map(([k,v]) => `<option value="${k}" ${adminKind===k?'selected':''}>${v}</option>`).join('')}</select></div>
+    <div><label>Niveau</label><select onchange="adminLevel=+this.value;adminMsg='';render()">${[1,2,3,4].map(l => `<option value="${l}" ${adminLevel===l?'selected':''}>${LEVELS[l].e} ${LEVELS[l].n}</option>`).join('')}</select></div></div>
+    <label>Texte</label><textarea id="ad_text" placeholder="Utilise {X} pour celui/celle qui joue et {Y} pour l'autre"></textarea>
     <div style="margin-top:10px"><button class="btn" onclick="addContent()">Ajouter</button></div>
     ${adminMsg ? `<div class="ok">${esc(adminMsg)}</div>` : ''}
-    <p class="small muted">${adminGame==='connais' ? '{X} = la personne sur qui porte la question, {Y} = celle qui devine.' : adminGame==='envie' ? 'Une envie = une courte idée à cocher.' : '{X} = celui/celle qui joue, {Y} = l\'autre.'}</p>
+    <p class="small muted">{X} = celui/celle qui joue, {Y} = l'autre. Le site remplace par vos prénoms.</p>
   </div>
-  <div class="card"><h3 style="font-size:18px">${list.length} élément(s)</h3>
-  ${list.map(c => `<div class="item"><div>${pref ? `${c.text ? esc(c.text) + '<br>' : ''}<b>${esc(c.option_a)}</b> <span class="muted">ou</span> <b>${esc(c.option_b)}</b>` : esc(c.text)}</div><button class="iconbtn" onclick="delContent(${c.id})">🗑</button></div>`).join('')}
+  <div class="card"><h3 style="font-size:18px">${list.length} carte(s)</h3>
+  ${list.map(c => `<div class="item"><div>${esc(c.text)}</div><button class="iconbtn" onclick="delContent(${c.id})">🗑</button></div>`).join('')}
   </div>`;
 }
 window.addContent = async () => {
-  const t = (document.getElementById('ad_text') || {}).value || '';
-  const row = {game: adminGame, level: adminLevel, text: t.trim(), created_by: me.id};
-  if (adminGame === 'prefere') {
-    row.option_a = document.getElementById('ad_a').value.trim(); row.option_b = document.getElementById('ad_b').value.trim();
-    if (!row.option_a || !row.option_b) return toast('Remplis les deux choix');
-  } else if (!row.text) return toast('Écris un texte');
-  const { error } = await sb.from('content').insert(row);
+  const t = (document.getElementById('ad_text').value || '').trim();
+  if (!t) return toast('Écris un texte');
+  const { error } = await sb.from('content').insert({game: adminKind, level: adminLevel, text: t, created_by: me.id});
   if (error) return toast('Erreur : ' + error.message);
   await loadContent(); adminMsg = 'Ajouté ✓'; lastHTML = ''; render();
 };
 window.delContent = async id => {
-  if (!confirm('Supprimer cet élément ?')) return;
+  if (!confirm('Supprimer cette carte ?')) return;
   const { error } = await sb.from('content').delete().eq('id', id);
   if (error) return toast('Erreur : ' + error.message);
   await loadContent(); render();
 };
 
-// ---------- Auth ----------
+// ---------- Connexion ----------
 window.doAuth = async () => {
   authErr = ''; authMsg = '';
   const email = document.getElementById('a_email').value.trim();
@@ -545,7 +338,7 @@ window.doAuth = async () => {
   }
   render();
 };
-window.logout = async () => { await sb.auth.signOut(); };
+window.logout = async () => { view = 'home'; await sb.auth.signOut(); };
 
 async function afterLogin(){
   const { data } = await sb.from('profiles').select('id,name,created_at').order('created_at');
@@ -553,23 +346,19 @@ async function afterLogin(){
   me = players.find(p => p.id === session.user.id) || null;
   if (!me) { toast('Ce compte n\'a pas accès à J & A'); await sb.auth.signOut(); return; }
   await Promise.all([loadContent(), loadState()]);
-  render(); pollRound();
+  render();
 }
 
 // ---------- Démarrage ----------
 async function init(){
-  if (!CFG.url || CFG.url.startsWith('COLLE') || !CFG.key || CFG.key.startsWith('COLLE')) { S = defaultState(); return render(); }
-  sb = supabase.createClient(CFG.url, CFG.key);
   S = defaultState();
+  if (configMissing()) return render();
+  sb = supabase.createClient(CFG.url, CFG.key);
   sb.channel('ja')
     .on('postgres_changes', {event:'*', schema:'public', table:'state'}, p => {
       if (mode !== 'distance' || !p.new || !p.new.data) return;
-      const prevRound = S && S.round;
-      S = normalize(p.new.data);
-      if (S.round !== prevRound) { draft = ''; R = {round:null, answered:[], answers:{}}; }
-      render(); pollRound();
+      S = normalize(p.new.data); render();
     })
-    .on('postgres_changes', {event:'*', schema:'public', table:'answers'}, () => pollRound())
     .subscribe();
   sb.auth.onAuthStateChange((ev, s) => {
     const was = session && session.user.id;
@@ -581,14 +370,8 @@ async function init(){
   // filet de sécurité si le temps réel décroche
   setInterval(async () => {
     if (!me || mode !== 'distance' || document.hidden) return;
-    const before = JSON.stringify(S);
     const { data } = await sb.from('state').select('data').eq('id', 1).maybeSingle();
-    if (data && JSON.stringify(normalize(data.data)) !== before) {
-      const prevRound = S.round; S = normalize(data.data);
-      if (S.round !== prevRound) { draft = ''; R = {round:null, answered:[], answers:{}}; }
-      render();
-    }
-    pollRound();
+    if (data && JSON.stringify(normalize(data.data)) !== JSON.stringify(S)) { S = normalize(data.data); render(); }
   }, 3000);
 }
 init();
