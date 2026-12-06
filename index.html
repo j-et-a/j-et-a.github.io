@@ -85,7 +85,7 @@ const LEVELS = {
   3:{e:'🌶️', n:'Très coquin', theme:'#2e0007'},
   4:{e:'😈', n:'Hardcore', theme:'#3b0057'}
 };
-const KIND = {verite:'Vérité', action:'Action'};
+const KIND = {verite:'Vérité', action:'Action', action_dist:'Action à distance'};
 const EFFECTS = {1:['💗','💕','🌸','💖'], 2:['❤️','💋','🔥','💕'], 3:['❤️','🔥','🌶️','💋'], 4:['😈','🔥','💋','⛓️']};
 
 let sb = null, session = null, me = null, players = [], content = [];
@@ -136,7 +136,7 @@ async function commit(patch){
 
 // ---------- Contenu ----------
 async function loadContent(){
-  const { data } = await sb.from('content').select('*').in('game', ['verite','action']).order('id');
+  const { data } = await sb.from('content').select('*').in('game', ['verite','action','action_dist']).order('id');
   content = data || [];
 }
 function pick(kind, level){
@@ -230,7 +230,8 @@ function viewAuth(){
 
 function viewHome(){
   const partner = players.length < 2 ? `<div class="card small muted center">💌 En attente du 2e compte : ta moitié doit créer le sien sur ce site.</div>` : '';
-  const n = l => content.filter(c => c.level === l).length;
+  const actKind = mode === 'distance' ? 'action_dist' : 'action';
+  const n = l => content.filter(c => c.level === l && (c.game === 'verite' || c.game === actKind)).length;
   return `${header(false)}
   <p class="center muted" style="margin:4px 0 0">Salut <b>${esc(me.name)}</b> ${LEVELS[S.level].e}</p>
   ${levelsBar()}
@@ -239,7 +240,7 @@ function viewHome(){
     <button class="${mode==='local'?'on':''}" onclick="setMode('local')">📱 Côte à côte</button>
     <button class="${mode==='distance'?'on':''}" onclick="setMode('distance')">📡 À distance</button>
   </div>
-  <p class="small muted center" style="margin:6px 0 0">${mode==='local' ? 'Un seul téléphone, vous vous le passez.' : 'Chacun sur son tel, la même carte s\'affiche chez les deux.'}</p>
+  <p class="small muted center" style="margin:6px 0 0">${mode==='local' ? 'Un seul téléphone, vous vous le passez.' : 'Chacun sur son tel, même carte chez les deux. Actions spéciales distance : vocal, photo, appel vidéo…'}</p>
   ${partner}
   <div style="margin-top:22px"><button class="btn big" onclick="startGame()">🎲 Action ou vérité</button></div>
   <p class="hint">Rien n'est obligatoire : le bouton 🙅 Joker change de carte à tout moment.</p>`;
@@ -283,9 +284,10 @@ window.openMenu = () => { view = view === 'menu' ? 'home' : 'menu'; render(); };
 window.quitGame = () => { view = 'home'; commit({game:null, phase:null, item:null, count:0}); };
 window.startGame = () => { view = 'home'; commit({game:'aov', phase:'choose', item:null, count:0}); };
 window.aovPick = kind => {
-  const it = pick(kind, S.level);
-  if (!it) return toast('Aucune carte ' + KIND[kind] + ' à ce niveau');
-  commit({phase:'card', choice:kind, item:it, used: usedWith(kind, S.level, it.id)});
+  const src = (kind === 'action' && mode === 'distance') ? 'action_dist' : kind;
+  const it = pick(src, S.level);
+  if (!it) return toast('Aucune carte ' + KIND[src] + ' à ce niveau');
+  commit({phase:'card', choice:kind, item:it, used: usedWith(src, S.level, it.id)});
 };
 window.aovNext = () => { hearts(); commit({phase:'choose', item:null, turn: 1 - S.turn, count: S.count + 1}); };
 
@@ -299,7 +301,7 @@ function viewAdmin(){
     <label>Texte</label><textarea id="ad_text" placeholder="Utilise {X} pour celui/celle qui joue et {Y} pour l'autre"></textarea>
     <div style="margin-top:10px"><button class="btn" onclick="addContent()">Ajouter</button></div>
     ${adminMsg ? `<div class="ok">${esc(adminMsg)}</div>` : ''}
-    <p class="small muted">{X} = celui/celle qui joue, {Y} = l'autre. Le site remplace par vos prénoms.</p>
+    <p class="small muted">{X} = celui/celle qui joue, {Y} = l'autre. Le site remplace par vos prénoms.${adminKind==='action_dist' ? ' Les actions à distance sont tirées uniquement en mode À distance.' : ''}</p>
   </div>
   <div class="card"><h3 style="font-size:18px">${list.length} carte(s)</h3>
   ${list.map(c => `<div class="item"><div>${esc(c.text)}</div><button class="iconbtn" onclick="delContent(${c.id})">🗑</button></div>`).join('')}
